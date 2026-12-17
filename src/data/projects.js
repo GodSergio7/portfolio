@@ -24,7 +24,7 @@ export const projects = [
     id: 'projekt-republic',
     title: 'Projekt Republic',
     description:
-      'Sistema operativo para empresas. En Valfiguer superviso el desarrollo asistido por IA del frontend: reviso, pruebo y corrijo.',
+      'Sistema operativo para empresas: proyectos, tareas, tiempo, CRM y finanzas en un solo sitio. Superviso el frontend desarrollado con IA y reviso cada cambio antes de que llegue a producción.',
     tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
     image: '/proyectos/projekt-republic.webp',
     repo: null, // repositorio privado de la empresa
@@ -55,7 +55,7 @@ export const projects = [
     id: 'edurails',
     title: 'EduRails',
     description:
-      'Plataforma de formación online. En Valfiguer superviso el desarrollo asistido por IA del frontend: reviso, pruebo y corrijo.',
+      'Plataforma de formación online con catálogo público de cursos. Superviso el frontend desarrollado con IA, pruebo los flujos de alumno y corrijo los errores que aparecen.',
     tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
     image: '/proyectos/edurails.webp',
     repo: null, // sin repositorio público
