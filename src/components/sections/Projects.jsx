@@ -76,13 +76,17 @@ function ProjectCard({ project }) {
         </div>
         <p className="project-desc">{project.description}</p>
         {project.tech.length > 0 && (
-          <div className="project-tech">
-            {project.tech.map((tech) => (
-              <span className="chip" key={tech}>
-                <TechIcon name={tech} size={13} />
-                {tech}
-              </span>
-            ))}
+          <div className="project-stack">
+            {/* En las colaboraciones el stack es del proyecto, no propio */}
+            {project.collaboration && <p className="project-stack-label">Stack del proyecto</p>}
+            <div className="project-tech">
+              {project.tech.map((tech) => (
+                <span className="chip" key={tech}>
+                  <TechIcon name={tech} size={13} />
+                  {tech}
+                </span>
+              ))}
+            </div>
           </div>
         )}
         <div className="d-flex flex-wrap align-items-center gap-2 mt-1">

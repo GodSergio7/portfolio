@@ -15,7 +15,8 @@
 //
 // - Con image: null se muestra el hueco «Captura próximamente».
 // - Si repo o demo es null, ese botón no se muestra.
-// - Con collaboration: true la tarjeta lleva la marca «Colaboración».
+// - Con collaboration: true la tarjeta lleva la marca «Colaboración» y las
+//   tecnologías se rotulan como «Stack del proyecto» (no son propias).
 // ============================================================
 
 export const projects = [
@@ -23,7 +24,7 @@ export const projects = [
     id: 'projekt-republic',
     title: 'Projekt Republic',
     description:
-      'Sistema operativo para empresas: un escritorio con 23 apps conectadas (proyectos, finanzas, CRM, calendario y documentos), API pública y asistente de IA. Colaboro en su desarrollo en Valfiguer.',
+      'Sistema operativo para empresas. En Valfiguer superviso el desarrollo asistido por IA del frontend: reviso, pruebo y corrijo.',
     tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
     image: '/proyectos/projekt-republic.webp',
     repo: null, // repositorio privado de la empresa
@@ -54,7 +55,7 @@ export const projects = [
     id: 'edurails',
     title: 'EduRails',
     description:
-      'Plataforma de formación online para centros de FP, academias y empresas: cursos, itinerarios, exámenes y certificados verificables. Colaboro en su desarrollo en Valfiguer.',
+      'Plataforma de formación online. En Valfiguer superviso el desarrollo asistido por IA del frontend: reviso, pruebo y corrijo.',
     tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
     image: '/proyectos/edurails.webp',
     repo: null, // sin repositorio público

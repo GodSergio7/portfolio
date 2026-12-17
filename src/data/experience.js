@@ -23,7 +23,7 @@ export const experience = [
       'Diseño responsive y accesibilidad en escritorio y móvil.',
       'Trabajo por tareas en Projekt, con revisión de cada cambio antes de publicarlo.',
       'Despliegue en Vercel y configuración de dominio propio.',
-      'Desarrollo asistido por IA (Claude Code), revisando y validando el código generado.',
+      'Colaboración en Projekt Republic y EduRails: supervisión del desarrollo asistido por IA (Claude Code), revisión de código, pruebas y corrección de errores en el frontend.',
     ],
   },
   {

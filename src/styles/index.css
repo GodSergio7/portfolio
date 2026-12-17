@@ -609,6 +609,15 @@ button.ui-btn {
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+/* Rótulo discreto sobre los chips en los proyectos de colaboración */
+.project-stack-label {
+  margin: 0 0 0.45rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
 .project-tech .chip {
   font-size: 0.75rem;
   padding: 0.2rem 0.7rem;
