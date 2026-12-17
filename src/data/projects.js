@@ -20,14 +20,15 @@
 
 export const projects = [
   {
-    id: 'todo-list',
-    title: 'To-do List',
+    id: 'projekt-republic',
+    title: 'Projekt Republic',
     description:
-      'Aplicación de lista de tareas con calendario para organizar las tareas pendientes por fecha. En desarrollo.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    image: '/proyectos/todo-list.webp',
-    repo: 'https://github.com/GodSergio7/todo-app',
-    demo: 'https://todo-app-one-lilac-25.vercel.app/tareas/tareas.html',
+      'Sistema operativo para empresas: un escritorio con 23 apps conectadas (proyectos, finanzas, CRM, calendario y documentos), API pública y asistente de IA. Colaboro en su desarrollo en Valfiguer.',
+    tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
+    image: '/proyectos/projekt-republic.webp',
+    repo: null, // repositorio privado de la empresa
+    demo: 'https://projektrepublic.com/',
+    collaboration: true,
   },
   {
     id: 'portfolio',
@@ -40,15 +41,14 @@ export const projects = [
     demo: 'https://www.sergiovidal.es/',
   },
   {
-    id: 'projekt-republic',
-    title: 'Projekt Republic',
+    id: 'todo-list',
+    title: 'To-do List',
     description:
-      'Sistema operativo para empresas: un escritorio con 23 apps conectadas (proyectos, finanzas, CRM, calendario y documentos), API pública y asistente de IA. Colaboro en su desarrollo en Valfiguer.',
-    tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
-    image: '/proyectos/projekt-republic.webp',
-    repo: null, // repositorio privado de la empresa
-    demo: 'https://projektrepublic.com/',
-    collaboration: true,
+      'Aplicación de lista de tareas con calendario para organizar las tareas pendientes por fecha. En desarrollo.',
+    tech: ['HTML', 'CSS', 'JavaScript'],
+    image: '/proyectos/todo-list.webp',
+    repo: 'https://github.com/GodSergio7/todo-app',
+    demo: 'https://todo-app-one-lilac-25.vercel.app/tareas/tareas.html',
   },
   {
     id: 'edurails',
