@@ -10,13 +10,17 @@
 //     image: ruta de la captura / null,
 //     repo: URL de GitHub / null,
 //     demo: URL de la demo / null,
-//     collaboration?: true si no es un proyecto propio
+//     collaboration?: true si no es un proyecto propio,
+//     size?: 'large' | 'wide' | 'small' (tamaño en la rejilla; por defecto 'small')
 //   }
 //
 // - Con image: null se muestra el hueco «Captura próximamente».
 // - Si repo o demo es null, ese botón no se muestra.
 // - Con collaboration: true la tarjeta lleva la marca «Colaboración» y las
 //   tecnologías se rotulan como «Stack del proyecto» (no son propias).
+// - size en escritorio (rejilla de 4 columnas): 'large' ocupa 2 columnas x 2
+//   filas, 'wide' 2 columnas x 1 fila y 'small' 1 columna. En tablet, 'large' y
+//   'wide' ocupan el ancho completo. En el carrusel móvil no se tiene en cuenta.
 // ============================================================
 
 export const projects = [
@@ -30,6 +34,7 @@ export const projects = [
     repo: null, // repositorio privado de la empresa
     demo: 'https://projektrepublic.com/',
     collaboration: true,
+    size: 'large',
   },
   {
     id: 'portfolio',
@@ -40,6 +45,7 @@ export const projects = [
     image: '/proyectos/portfolio.webp',
     repo: 'https://github.com/GodSergio7/portfolio',
     demo: 'https://www.sergiovidal.es/',
+    size: 'small',
   },
   {
     id: 'todo-list',
@@ -50,6 +56,7 @@ export const projects = [
     image: '/proyectos/todo-list.webp',
     repo: 'https://github.com/GodSergio7/todo-app',
     demo: 'https://todo-app-one-lilac-25.vercel.app/tareas/tareas.html',
+    size: 'small',
   },
   {
     id: 'edurails',
@@ -61,5 +68,6 @@ export const projects = [
     repo: null, // sin repositorio público
     demo: 'https://edurails.com/',
     collaboration: true,
+    size: 'wide',
   },
 ]
