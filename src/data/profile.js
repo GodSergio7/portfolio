@@ -44,7 +44,7 @@ export const profile = {
     'Trabajo en remoto y por tareas en Valfiguer, con revisión de cada cambio antes de publicarlo.',
     'Atención a usuarios durante mis prácticas en Conecta Telecom, donde resolví sus incidencias.',
     'Trabajo en equipo con el equipo técnico de Conecta Telecom en proyectos internos.',
-    'Aprendizaje autónomo de TypeScript, Prisma y Zod, que uso en GymManager sin haberlos visto en clase.',
+    'Aprendizaje autónomo de TypeScript, Prisma y Zod sin haberlos visto en clase.',
   ],
 
   // ---------------- Contacto (datos reales) ----------------

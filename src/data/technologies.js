@@ -37,7 +37,7 @@ export const techCategories = [
       'Explicar la causa de los errores antes de corregirlos.',
       'Aprender conceptos y librerías nuevas.',
       'Generar código y tests que reviso antes de usarlos.',
-      'Especificar antes de programar (SDD), como en GymManager.',
+      'Especificar antes de programar (SDD).',
     ],
   },
 ]

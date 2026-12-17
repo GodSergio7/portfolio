@@ -9,11 +9,13 @@
 //     tech: [tecnologías usadas, 4–5 principales],
 //     image: ruta de la captura / null,
 //     repo: URL de GitHub / null,
-//     demo: URL de la demo / null
+//     demo: URL de la demo / null,
+//     collaboration?: true si no es un proyecto propio
 //   }
 //
 // - Con image: null se muestra el hueco «Captura próximamente».
 // - Si repo o demo es null, ese botón no se muestra.
+// - Con collaboration: true la tarjeta lleva la marca «Colaboración».
 // ============================================================
 
 export const projects = [
@@ -38,23 +40,25 @@ export const projects = [
     demo: 'https://www.sergiovidal.es/',
   },
   {
-    id: 'dropmaster',
-    title: 'DropMaster',
+    id: 'projekt-republic',
+    title: 'Projekt Republic',
     description:
-      'Web informativa que explica cómo funciona el modelo de negocio del dropshipping.',
-    tech: ['HTML', 'CSS', 'JavaScript'],
-    image: '/proyectos/dropmaster.webp',
-    repo: 'https://github.com/GodSergio7/DropMaster',
-    demo: 'https://drop-master-lac.vercel.app/',
+      'Sistema operativo para empresas: un escritorio con 23 apps conectadas (proyectos, finanzas, CRM, calendario y documentos), API pública y asistente de IA. Colaboro en su desarrollo en Valfiguer.',
+    tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
+    image: '/proyectos/projekt-republic.webp',
+    repo: null, // repositorio privado de la empresa
+    demo: 'https://projektrepublic.com/',
+    collaboration: true,
   },
   {
-    id: 'gymmanager',
-    title: 'GymManager',
+    id: 'edurails',
+    title: 'EduRails',
     description:
-      'Aplicación de gestión de gimnasios desarrollada con Spec-Driven Development y tests automatizados. En desarrollo.',
-    tech: ['React', 'TypeScript', 'Node.js', 'Prisma', 'Vitest'],
-    image: null,
-    repo: 'https://github.com/GodSergio7/GymManager',
-    demo: null,
+      'Plataforma de formación online para centros de FP, academias y empresas: cursos, itinerarios, exámenes y certificados verificables. Colaboro en su desarrollo en Valfiguer.',
+    tech: [],
+    image: '/proyectos/edurails.webp',
+    repo: null, // sin repositorio público
+    demo: 'https://edurails.com/',
+    collaboration: true,
   },
 ]
