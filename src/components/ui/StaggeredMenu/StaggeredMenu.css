@@ -1,0 +1,326 @@
+/*
+ * Estilos de StaggeredMenu — basados en «Staggered Menu» de React Bits
+ * (MIT + Commons Clause, © 2026 David Haz), adaptados a los tokens de
+ * diseño del portfolio (src/styles/index.css).
+ */
+
+/* ---------- Barra flotante (logo, Contacto y botón del menú) ---------- */
+/* Fija arriba; el ancho lo marca el .container interior, así la barra
+   coincide con el contenido de la página. Con el panel abierto se desvanece
+   (lo anima StaggeredMenu.jsx). Va por DEBAJO de la capa del panel
+   (.sm-wrapper): mientras se desvanece, el fondo oscuro y el panel quedan
+   por encima y no se ve ningún solapamiento. Con el menú cerrado esa capa
+   está oculta y no recibe clics, así que no estorba. */
+.sm-header {
+  position: fixed;
+  top: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 1040;
+  pointer-events: none; /* solo la barra recibe clics, no los márgenes */
+}
+.sm-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 60px;
+  padding: 0.5rem 0.5rem 0.55rem 1.25rem;
+  background-color: rgba(38, 41, 46, 0.86);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.sm-logo {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+}
+.sm-logo:hover {
+  color: var(--text);
+}
+.sm-bar-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+/* Botón «Contacto»: Specular Button, o uno igual sin efecto mientras carga */
+.sm-cta-fallback {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  border: 1px solid rgba(238, 241, 245, 0.45);
+  border-radius: 8px;
+}
+.sm-cta-fallback:hover {
+  color: var(--text);
+}
+.sm-cta.specular-button {
+  height: 100%;
+  padding: 0 1.1rem;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+/* Botón del menú: el texto rueda de «Menú» a «Cerrar» y la cruz gira */
+.sm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.85rem 0 1rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: color var(--transition), background-color var(--transition);
+}
+.sm-cta {
+  flex-shrink: 0;
+}
+.sm-toggle:hover,
+.sm-toggle.is-open {
+  color: var(--mint);
+}
+.sm-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+.sm-toggle-text {
+  display: inline-block;
+  height: 1.25em; /* con margen para la tilde de «Menú» */
+  overflow: hidden;
+  line-height: 1.25;
+}
+.sm-toggle-roll {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sm-toggle-roll > span {
+  display: block;
+  height: 1.25em;
+}
+.sm-toggle.is-open .sm-toggle-roll {
+  transform: translateY(-1.25em);
+}
+.sm-toggle-icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.sm-toggle-icon span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+  background-color: currentColor;
+}
+.sm-toggle-icon span:last-child {
+  transform: rotate(90deg);
+}
+.sm-toggle.is-open .sm-toggle-icon {
+  transform: rotate(225deg);
+}
+
+/* ---------- Panel ---------- */
+/* Cerrado: oculto y fuera de la pantalla (así sale en el HTML prerenderizado);
+   GSAP lo hace visible y lo desliza al abrir. */
+.sm-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1045;
+  visibility: hidden;
+  pointer-events: none;
+}
+.sm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 13, 16, 0.55);
+  opacity: 0;
+  pointer-events: auto;
+}
+.sm-layer,
+.sm-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: clamp(340px, 36vw, 460px);
+  transform: translateX(100%);
+  pointer-events: auto;
+}
+.sm-layer {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+.sm-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 7.5rem 2.5rem 2.25rem;
+  overflow-y: auto;
+  background: linear-gradient(180deg, var(--bg-soft), var(--bg));
+  border-left: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  box-shadow: -24px 0 60px rgba(0, 0, 0, 0.35);
+}
+
+/* «Cerrar» en la parte superior del panel, a la altura y con el tamaño del
+   botón de la barra; su texto queda alineado con el borde del contenido */
+.sm-panel-top {
+  position: absolute;
+  top: 1.25rem;
+  right: calc(2.5rem - 0.85rem);
+  height: 60px;
+  display: flex;
+  align-items: stretch;
+  /* + 1 px: el borde de la barra */
+  padding: calc(0.5rem + 1px) 0 calc(0.55rem + 1px);
+}
+
+/* Enlaces a las secciones: grandes, con número y escalonados al abrir */
+.sm-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.sm-item-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.sm-item-mask {
+  display: block;
+  overflow: hidden;
+  /* margen para que la rotación inicial no recorte las letras */
+  padding: 0.05em 0.1em 0.12em 0;
+}
+.sm-item-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  transform-origin: 0 50%;
+  transition: color var(--transition), transform var(--transition);
+}
+.sm-item-num {
+  min-width: 1.6rem;
+  padding-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.sm-item-link:hover .sm-item-label,
+.sm-item-link:focus-visible .sm-item-label {
+  color: var(--mint);
+}
+.sm-item-link.is-active .sm-item-label {
+  color: var(--mint);
+}
+.sm-item-link.is-active .sm-item-num {
+  color: var(--mint);
+}
+.sm-item-link:focus-visible {
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* Bloque inferior: redes, CV y email */
+.sm-socials {
+  margin-top: auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+.sm-socials-title {
+  margin: 0 0 0.85rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sm-socials-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+.sm-socials-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+.sm-socials-link:hover,
+.sm-socials-link.is-active {
+  color: var(--mint);
+}
+
+/* Móvil: la barra se acerca al borde y el panel ocupa todo el ancho */
+@media (max-width: 767.98px) {
+  .sm-header {
+    top: 1rem;
+  }
+
+  .sm-layer,
+  .sm-panel {
+    width: 100%;
+    border-radius: 0;
+  }
+  .sm-panel {
+    padding: 6.5rem 1.5rem 2rem;
+    border-left: 0;
+  }
+  .sm-panel-top {
+    top: 1rem;
+    right: calc(1.5rem - 0.85rem);
+  }
+  .sm-item-label {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+}
+
+/* Pantallas muy estrechas: «Contacto» ya no cabe junto al logo y «Menú»
+   (sigue estando en el panel, como «06 Contacto») */
+@media (max-width: 359.98px) {
+  .sm-bar .sm-cta {
+    display: none;
+  }
+}

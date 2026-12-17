@@ -45,7 +45,7 @@ El objetivo es que la web sea a la vez una carta de presentación y una muestra 
   - composición minimalista y simétrica;
   - adaptado a móvil, tablet y escritorio.
 - **Componentes animados de [React Bits](https://reactbits.dev):**
-  - menú Card Nav;
+  - menú Staggered Menu;
   - botones Star Border, Glare Hover y Specular;
   - nombre con Stroke Text;
   - foto con Flip Card;
@@ -133,7 +133,7 @@ src/
 ├── components/
 │   ├── layout/            # Navbar, Footer (también la sección Contacto), Section, SiteBackground, CookieConsent
 │   ├── sections/          # Hero, About, Technologies, Projects, Trajectory
-│   └── ui/                # Button, TechIcon, SocialLinks, CardNav y reactbits/
+│   └── ui/                # Button, TechIcon, SocialLinks, StaggeredMenu y reactbits/
 ├── hooks/                 # useMediaQuery, useHydrated, useActiveSection, useCopyToClipboard
 ├── lib/analytics.js       # Google Analytics, consentimiento y eventos
 └── styles/                # index.css, bootstrap.scss, fonts.css
@@ -200,7 +200,7 @@ Para medir un clic basta con añadir los atributos `data-*` mediante `trackProps
 
 ## Créditos y licencias de terceros
 
-- **[React Bits](https://reactbits.dev)**, de David Haz: componentes Card Nav, Star Border, Glare Hover, Specular Button, Stroke Text, Carousel, Flip Card y Ghost Fibers. Licencia MIT + Commons Clause. Cada archivo adaptado conserva su aviso de licencia.
+- **[React Bits](https://reactbits.dev)**, de David Haz: componentes Staggered Menu, Star Border, Glare Hover, Specular Button, Stroke Text, Carousel, Flip Card y Ghost Fibers. Licencia MIT + Commons Clause. Cada archivo adaptado conserva su aviso de licencia.
 - **[Simple Icons](https://simpleicons.org)**: logos de tecnologías. CC0.
 - **[Devicon](https://devicon.dev)**: logos de Java y Visual Studio Code. MIT.
 - **[Lobe Icons](https://lobehub.com/icons)**: logos de Antigravity y ChatGPT. MIT.

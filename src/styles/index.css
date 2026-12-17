@@ -37,12 +37,23 @@
   --radius: 0.875rem;
   --radius-lg: 1.25rem;
   --transition: 0.25s cubic-bezier(0.25, 0.6, 0.3, 1);
+
+  /* Al saltar a una sección (menú, Hero, Footer), su título queda justo bajo
+     la barra fija: distancia de la barra al borde (1.25rem) + su alto (60px,
+     ver StaggeredMenu.css) + un margen fijo de 1.5rem */
+  --nav-clearance: calc(1.25rem + 60px + 1.5rem);
+}
+@media (max-width: 767.98px) {
+  :root {
+    --nav-clearance: calc(1rem + 60px + 1.5rem); /* en móvil la barra va a 1rem */
+  }
 }
 
 /* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem; /* compensa el navbar flotante */
+  /* La compensación de la barra fija va en scroll-margin-top de cada destino
+     (.section y .footer), no aquí: si estuviera en los dos sitios se sumaría */
 }
 
 body {
@@ -198,9 +209,12 @@ button.ui-btn {
 
 /* ---------- Secciones ---------- */
 .section {
-  padding: clamp(4.5rem, 9vw, 7.5rem) 0;
+  --section-pad-y: clamp(4.5rem, 9vw, 7.5rem);
+  padding: var(--section-pad-y) 0;
   position: relative;
-  scroll-margin-top: 5.5rem;
+  /* Único ajuste del salto a la sección: se descuenta su relleno superior
+     para que lo que quede bajo la barra sea el título, no el relleno */
+  scroll-margin-top: calc(var(--nav-clearance) - var(--section-pad-y));
 }
 /* Semitransparente: deja ver el fondo animado (SiteBackground) un poco
    más atenuado que en las secciones normales, para mantener el ritmo */
@@ -273,7 +287,7 @@ button.ui-btn {
 }
 
 /* ---------- Marca ---------- */
-/* (el navbar vive en src/components/ui/CardNav/CardNav.css) */
+/* (el navbar vive en src/components/ui/StaggeredMenu/StaggeredMenu.css) */
 /* Monograma «SV.»: el punto es el único toque de menta de la marca */
 .brand-mark {
   font-family: var(--font-display);
@@ -945,7 +959,10 @@ button.ui-btn {
   border-top: 1px solid var(--border);
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background-color: rgba(23, 25, 28, 0.9);
-  padding: clamp(3rem, 6vw, 4.5rem) 0 1.75rem;
+  --footer-pad-top: clamp(3rem, 6vw, 4.5rem);
+  padding: var(--footer-pad-top) 0 1.75rem;
+  /* Es la sección #contacto: mismo ajuste que .section (relleno + borde) */
+  scroll-margin-top: calc(var(--nav-clearance) - var(--footer-pad-top) - 1px);
 }
 
 .footer-top {
