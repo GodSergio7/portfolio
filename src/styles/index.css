@@ -484,8 +484,36 @@ button.ui-btn {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* ---------- Aparición al hacer scroll (hooks/useScrollReveal.js) ----------
+   Los estados solo los pone el JS tras hidratar y solo en lo que está por
+   debajo de la pantalla: sin JS o en el HTML prerenderizado todo se ve.
+   Solo opacity y transform: no mueve la maquetación (sin CLS). */
+[data-reveal-state='pending'] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal-state='shown'] {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+@media print {
+  [data-reveal-state] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* Si el ajuste cambia con la página abierta, todo queda visible */
+  [data-reveal-state] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
   .fade-up {
     opacity: 1 !important;
     transform: none !important;

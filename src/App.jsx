@@ -7,6 +7,7 @@ import About from './components/sections/About'
 import Technologies from './components/sections/Technologies'
 import Projects from './components/sections/Projects'
 import Trajectory from './components/sections/Trajectory'
+import { useScrollReveal } from './hooks/useScrollReveal'
 
 /**
  * Ensamblado de la página: la navegación cuenta la historia
@@ -14,6 +15,9 @@ import Trajectory from './components/sections/Trajectory'
  * El contacto está en el footer (id="contacto").
  */
 export default function App() {
+  // Aparición suave al hacer scroll de los elementos con data-reveal
+  useScrollReveal()
+
   return (
     <>
       <SiteBackground />

@@ -48,7 +48,7 @@ export default function Technologies() {
       {/* Filas: categoría a la izquierda, contenido a la derecha */}
       <dl className="tech-rows">
         {techCategories.map((category) => (
-          <div className="tech-row" key={category.id}>
+          <div className="tech-row" key={category.id} data-reveal>
             <dt className="tech-row-title">{category.title}</dt>
             <dd className="tech-row-content">
               <CategoryContent category={category} />

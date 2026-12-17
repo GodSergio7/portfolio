@@ -34,7 +34,7 @@ export default function About() {
 
       <div className="row g-4 g-lg-5 align-items-start">
         {/* Presentación + datos básicos */}
-        <div className="col-lg-6">
+        <div className="col-lg-6" data-reveal>
           <div className="about-intro">
             {profile.about.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
@@ -48,7 +48,7 @@ export default function About() {
         </div>
 
         {/* Habilidades transversales */}
-        <div className="col-lg-6">
+        <div className="col-lg-6" data-reveal>
           <SoftSkillsBlock />
         </div>
       </div>

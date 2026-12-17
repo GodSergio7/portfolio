@@ -9,7 +9,7 @@ import { education } from '../../data/education'
  */
 function ColumnHeading({ icon: Icon, title }) {
   return (
-    <div className="trajectory-heading">
+    <div className="trajectory-heading" data-reveal>
       <span className="profile-icon" aria-hidden="true">
         <Icon size={20} />
       </span>
@@ -22,6 +22,7 @@ function ExperienceItem({ item }) {
   return (
     <div
       className={`timeline-item ${item.current ? 'timeline-item--current' : ''}`}
+      data-reveal
     >
       <p className="timeline-date">
         {item.period}
@@ -58,6 +59,7 @@ function EducationItem({ item }) {
   return (
     <div
       className={`timeline-item ${item.current ? 'timeline-item--current' : ''}`}
+      data-reveal
     >
       <p className="timeline-date">
         {item.period}

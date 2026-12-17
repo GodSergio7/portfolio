@@ -132,7 +132,8 @@ export default function Projects() {
       ) : (
         <div className="row g-4">
           {projects.map((project) => (
-            <div className="col-md-6" key={project.id}>
+            // Solo la rejilla (tablet y escritorio); el carrusel móvil no se anima
+            <div className="col-md-6" key={project.id} data-reveal>
               <ProjectCard project={project} />
             </div>
           ))}
