@@ -55,7 +55,7 @@ export const projects = [
     title: 'EduRails',
     description:
       'Plataforma de formación online para centros de FP, academias y empresas: cursos, itinerarios, exámenes y certificados verificables. Colaboro en su desarrollo en Valfiguer.',
-    tech: [],
+    tech: ['Next.js', 'TypeScript', 'FastAPI', 'MySQL', 'Redis'],
     image: '/proyectos/edurails.webp',
     repo: null, // sin repositorio público
     demo: 'https://edurails.com/',
