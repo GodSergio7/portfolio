@@ -67,11 +67,13 @@ function ProjectCard({ project }) {
     <article className="project-card">
       <div className="project-media">
         <ProjectMedia project={project} />
-        {/* Marca para los proyectos de empresa en los que he colaborado */}
-        {project.collaboration && <span className="project-badge">Colaboración</span>}
       </div>
       <div className="project-body">
-        <h3 className="project-title">{project.title}</h3>
+        <div className="project-heading">
+          <h3 className="project-title">{project.title}</h3>
+          {/* Marca para los proyectos de empresa en los que he colaborado */}
+          {project.collaboration && <span className="project-badge">Colaboración</span>}
+        </div>
         <p className="project-desc">{project.description}</p>
         {project.tech.length > 0 && (
           <div className="project-tech">
